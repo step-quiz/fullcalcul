@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ca">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Full de càlcul · Step Quiz</title>
+    <meta name="description" content="Reptes curts amb un full de càlcul de debò: escriu fórmules i mira d’on surt cada nombre.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/tokens.css?v=f1219ce4">
+    <link rel="stylesheet" href="css/base.css?v=661bafee">
+    <link rel="stylesheet" href="css/web.css?v=fd7f9466">
+</head>
+<body>
+    <header class="capcalera">
+        <div class="dins">
+            <button type="button" id="torna" class="boto-text" hidden></button>
+            <span id="nom" class="nom">Full de càlcul</span>
+        </div>
+    </header>
+
+    <main id="cos" class="principal"></main>
+    <div id="anunci" class="sr" aria-live="polite"></div>
+    <svg id="ns" class="sr" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+
+    <footer class="peu">
+        <p>Material de Step Quiz · contingut CC BY-NC-SA 4.0, codi MIT. Funciona sense connexió: no s’envia res enlloc.</p>
+    </footer>
+
+    <script src="js/motor/atzar.js"></script>
+    <script src="js/motor/formula.js"></script>
+    <script src="js/motor/full.js"></script>
+    <script src="js/motor/reptes.js"></script>
+    <script src="js/ui/textos.js"></script>
+    <script src="js/ui/comu.js"></script>
+    <script src="js/ui/graella.js"></script>
+    <script src="js/ui/grafics.js"></script>
+    <script src="js/ui/app.js"></script>
+</body>
+</html>

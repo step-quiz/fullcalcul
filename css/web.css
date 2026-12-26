@@ -1,0 +1,420 @@
+/*
+============================================================================
+PROJECTE: fullcalcul (Step Quiz, vanilla JS)
+FITXER: css/web.css
+ROL: El que és només d'aquest web: el full, la barra, la radiografia i els seus colors, els
+     gràfics i el teclat de fórmules.
+DEPENDÈNCIES: css/tokens.css i css/base.css (es carreguen abans).
+============================================================================
+*/
+
+/* ── Portada ───────────────────────────────────────────────────────────── */
+.targes {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.targa {
+    width: 100%;
+    min-height: 54px;
+    padding: 9px 14px;
+    display: grid;
+    grid-template-columns: 26px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--vora);
+    border-radius: var(--radi);
+    background: var(--panell);
+    text-align: left;
+    font-weight: 600;
+    cursor: pointer;
+}
+.targa .ordre {
+    color: var(--text-suau);
+}
+.targa em {
+    color: var(--primari-fosc);
+    font-style: normal;
+}
+
+.bloc {
+    margin: 20px 0 8px;
+    font-size: 1em;
+    color: var(--text-suau);
+}
+
+/* ── Barra i radiografia ───────────────────────────────────────────────── */
+.barra {
+    display: flex;
+    align-items: stretch;
+    margin: 0 0 6px;
+}
+.quina {
+    min-width: 58px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--vora);
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+    background: var(--panell);
+    font-weight: 700;
+}
+.barra .camp {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 1.05em;
+    text-align: left;
+}
+.radio {
+    min-height: 30px;
+    margin: 0 0 6px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    font-size: 0.9em;
+}
+.xip {
+    padding: 1px 8px;
+    border-radius: 7px;
+}
+.perque {
+    color: var(--error);
+    font-weight: 600;
+}
+
+/* Els colors del que agafa una fórmula: els mateixos al full i a la radiografia */
+.c0 {
+    background: rgba(37, 99, 235, 0.17);
+    box-shadow: inset 0 0 0 1.5px var(--blau);
+}
+.c1 {
+    background: rgba(234, 88, 12, 0.18);
+    box-shadow: inset 0 0 0 1.5px var(--taronja);
+}
+.c2 {
+    background: rgba(147, 51, 234, 0.17);
+    box-shadow: inset 0 0 0 1.5px var(--lila);
+}
+.c3 {
+    background: rgba(21, 128, 61, 0.18);
+    box-shadow: inset 0 0 0 1.5px var(--verd);
+}
+
+/* ── El full ───────────────────────────────────────────────────────────── */
+.finestra {
+    margin: 0 0 8px;
+    border: 1px solid var(--vora);
+    border-radius: 6px;
+    background: var(--panell);
+    overflow: auto;
+    position: relative;
+}
+.finestra.llarga {
+    height: 246px;
+}
+@media (min-height: 900px) {
+    .finestra.llarga {
+        height: 330px;
+    }
+}
+.full {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 15px;
+}
+.full th {
+    height: 30px;
+    padding: 0;
+    background: var(--vora-panell);
+    color: var(--text-suau);
+    font-weight: 600;
+    font-size: 13px;
+    border-right: 1px solid var(--vora);
+    border-bottom: 1px solid var(--vora);
+}
+.full thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+.full td {
+    position: relative;
+    height: 34px;
+    padding: 2px 5px;
+    border-right: 1px solid var(--vora-panell);
+    border-bottom: 1px solid var(--vora-panell);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: cell;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.full td.fixa {
+    color: var(--text-suau);
+    font-weight: 600;
+}
+.full td.nombre {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.full td.error {
+    color: var(--error);
+    font-weight: 700;
+    text-align: center;
+}
+.full td.formula {
+    color: var(--info);
+    font-size: 12.5px;
+    text-align: left;
+}
+.full td.triada {
+    outline: 2.5px solid var(--primari);
+    outline-offset: -2px;
+    overflow: visible;
+    z-index: 1;
+}
+.full td.editant {
+    outline-style: dashed;
+}
+.full td.triada:focus-visible {
+    outline-color: var(--focus);
+}
+.full td.desti {
+    background: var(--primari-clar);
+}
+/* El quadradet: es veu petit, però es pot agafar amb el dit */
+.nansa {
+    position: absolute;
+    right: -13px;
+    bottom: -13px;
+    width: 28px;
+    height: 28px;
+    z-index: 3;
+    cursor: crosshair;
+    touch-action: none;
+}
+.nansa::after {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid var(--panell);
+    background: var(--primari);
+}
+/* El moll: eines, funcions i teclat. Amb pantalla tàctil queda enganxat a baix de tot,
+   com el teclat d'un mòbil, i el full es desplaça per sota. */
+.moll {
+    padding: 2px 0 1px;
+    margin: 0 0 12px;
+    background: var(--fons);
+}
+@media (pointer: coarse) {
+    .moll {
+        position: sticky;
+        bottom: 0;
+        z-index: 4;
+    }
+}
+.eines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 6px;
+}
+.eines .boto {
+    min-height: 40px;
+    padding: 5px 10px;
+    font-size: 0.88em;
+    white-space: nowrap;
+}
+.eines .icona {
+    min-width: 42px;
+    padding: 0 6px;
+}
+
+/* ── Gràfics ───────────────────────────────────────────────────────────── */
+/* Els sectors van de clar a fosc, perquè les respostes tenen un ordre (Gens, Poc…) */
+.grafic {
+    margin: 0 0 10px;
+    padding: 8px;
+    border: 1px solid var(--vora-panell);
+    border-radius: 6px;
+    background: var(--t-fons);
+    --s0: #bfdbfe;
+    --s1: #60a5fa;
+    --s2: #2563eb;
+    --s3: #1e3a8a;
+}
+@media (prefers-color-scheme: dark) {
+    .grafic {
+        --s0: #1d4ed8;
+        --s1: #3b82f6;
+        --s2: #93c5fd;
+        --s3: #e0efff;
+    }
+}
+.grafic svg {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    margin: 0 auto;
+}
+.grafic figcaption,
+.espera {
+    margin: 6px 0 0;
+    text-align: center;
+    font-size: 0.84em;
+    color: var(--text-suau);
+}
+.espera {
+    margin: 10px 0;
+}
+.s0 {
+    fill: var(--s0);
+}
+.s1 {
+    fill: var(--s1);
+}
+.s2 {
+    fill: var(--s2);
+}
+.s3 {
+    fill: var(--s3);
+}
+path.s0,
+path.s1,
+path.s2,
+path.s3 {
+    stroke: var(--t-fons);
+    stroke-width: 2;
+}
+.columna {
+    fill: var(--blau);
+    stroke: var(--t-fons);
+    stroke-width: 1.5;
+}
+.eix {
+    stroke: var(--gris);
+    stroke-width: 1.5;
+}
+.grafic .num {
+    fill: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+.grafic .num.suau {
+    fill: var(--text-suau);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ── Teclat ────────────────────────────────────────────────────────────── */
+/* Dos tocs seguits a la mateixa tecla no han d'ampliar la pàgina */
+.tecles button,
+.funcions button,
+.full td {
+    touch-action: manipulation;
+}
+.funcions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 0 0 6px;
+}
+.funcions button {
+    min-height: 40px;
+    padding: 4px 6px;
+    border: 1px solid var(--primari-clar);
+    border-radius: 8px;
+    background: var(--primari-clar);
+    color: var(--primari-fosc);
+    font-size: 0.79em;
+    font-weight: 700;
+    cursor: pointer;
+}
+.tecles {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
+    margin: 0;
+}
+.tecles button {
+    min-height: 42px;
+    padding: 0;
+}
+.tecles .accepta {
+    grid-column: span 2;
+    background: var(--primari);
+    border-color: var(--primari);
+    color: var(--sobre-primari);
+}
+
+/* ── Textos, preguntes i taules ────────────────────────────────────────── */
+.pista {
+    margin-top: 12px;
+    padding: 9px 13px;
+    border-left: 4px solid var(--vora);
+}
+.suau {
+    color: var(--text-suau);
+}
+.pregunta {
+    margin: 6px 0 8px;
+    font-weight: 600;
+}
+.opcions {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 12px;
+}
+.opcio {
+    min-height: 48px;
+    padding: 9px 13px;
+    border: 2px solid var(--vora);
+    border-radius: var(--radi);
+    background: var(--panell);
+    text-align: left;
+    cursor: pointer;
+}
+.opcio.be {
+    border-color: var(--be);
+    background: var(--be-fons);
+    color: var(--be);
+}
+.opcio.mal {
+    border-color: var(--error);
+    border-style: dashed;
+}
+.boto + div:not(:empty) {
+    margin-top: 12px;
+}
+.compara {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto 14px;
+    border-collapse: collapse;
+}
+.compara th,
+.compara td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--vora-panell);
+    text-align: right;
+}
+.compara tbody th {
+    text-align: left;
+    font-weight: 600;
+}
+.compara thead th {
+    color: var(--text-suau);
+    font-size: 0.88em;
+}
